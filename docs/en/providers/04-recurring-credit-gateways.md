@@ -52,7 +52,7 @@ signed catalog; adding a key does not discover or seed the wider paid roster.
 
 | Provider | API base | Read-only key validation | Shared free allowance |
 | --- | --- | --- | --- |
-| `inferbase` | `https://api.inferbase.ai/v1` | `GET https://api.inferbase.ai/api/v1/inference/credits` | 5,000 requests/month, also capped at 100 managed requests and $0.50 model usage/day; no card |
+| `inferbase` | `https://api.inferbase.ai/v1` | `GET https://api.inferbase.ai/api/v1/inference/credits` | 10-day free trial, then HTTP 402 until a minimum $10 credit purchase; hidden from new-user setup (#2614) |
 | `simplellm` | `https://api.simplellm.eu/v1` | `GET /v1/rate-limit` | Free-model hourly/daily requests and tokens, reported by the account API; not a monthly dollar grant |
 
 Import `INFERBASE_API_KEY` or `SIMPLELLM_API_KEY`, or select the corresponding
@@ -66,12 +66,19 @@ Inferbase Free managed inference allows 8,192 input and 1,024 output tokens.
 The adapter respects that upstream output ceiling; it does not impose a new
 FreeLLMAPI request quota. SimpleLLM normalizes scalar stop strings to arrays.
 
+Checked December 2026: Inferbase's free monthly allowance was replaced by a
+10-day trial. After the trial ends, managed inference returns HTTP 402 until a
+minimum $10 credit purchase is made (#2614), so the setup checklist and
+new-user pickers no longer suggest Inferbase. Existing keys keep working and
+key validation still reads the credits endpoint.
+
 ElectronHub embeddings use `/v1/embeddings` with float encoding and share the
 same weekly wallet as chat. Returned model ID, dimensions, finite vector values
 and batch indices are checked before accepting the vectors. No embedding model
 rows are bundled into migrations.
 
 Sources: [Inferbase pricing](https://inferbase.ai/pricing),
+[Inferbase billing](https://inferbase.ai/docs/organization-and-account/billing),
 [SimpleLLM API](https://simplellm.eu/docs/),
 [SimpleLLM limits](https://simplellm.eu/docs/reference/getRateLimit.html),
 [ElectronHub embeddings](https://docs.electronhub.ai/api-reference/embeddings).

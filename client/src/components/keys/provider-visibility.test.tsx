@@ -79,6 +79,7 @@ it('omits unlisted providers from the add-key provider picker', async () => {
   expect(options).not.toContain('experiential')
   expect(options).not.toContain('iteracompute')
   expect(options).not.toContain('speka')
+  expect(options).not.toContain('inferbase')
 })
 
 it('offers Varosity without promising a recurring daily credit', async () => {
