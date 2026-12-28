@@ -75,6 +75,7 @@ import { BeatApiProvider } from './beatapi.js';
 import { ApinexProvider } from './apinex.js';
 import { IteraComputeProvider } from './iteracompute.js';
 import { SerpSearchProvider } from './serpsearch.js';
+import { LLMBridgeProvider } from './llmbridge.js';
 import { BraveProvider } from './brave.js';
 
 const providers = new Map<Platform, BaseProvider>();
@@ -146,6 +147,10 @@ register(new ApinexProvider());
 register(new IteraComputeProvider());
 register(new SerpSearchProvider());
 register(new BraveProvider());
+// LLM Bridge - OpenAI-compatible gateway (llmbridge.org/v1)
+// 100M free tokens on selected models (expires 150h after signup) + 2M daily allowance
+// No credit card required. Bearer auth, supports streaming.
+register(new LLMBridgeProvider());
 
 // Free-plan grants are shared wallets, not free credits per model. Eligibility
 // and tested model rows belong in Oracle, never in bundled DB migrations.
