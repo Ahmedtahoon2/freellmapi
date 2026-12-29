@@ -921,9 +921,6 @@ describe('OpenAICompatProvider - platform instances', () => {
     // xkiro validates against /v1/usage (its /v1/models is public — 200 with no
     // key), so it carries a validateUrl; chat routing is stock openai-compat.
     { platform: 'xkiro',      name: 'xKiro',         baseUrl: 'https://api.xkiro.com/v1' },
-    // llmbridge registers a LLMBridgeProvider subclass (custom validateKey, see
-    // providers/llmbridge.test.ts) but chat routing is stock openai-compat.
-    { platform: 'llmbridge',  name: 'LLM Bridge',    baseUrl: 'https://llmbridge.org/v1' },
     // modelscope registers a ModelScopeProvider subclass (custom validateKey,
     // see providers/modelscope.test.ts) but chat routing is stock openai-compat.
     { platform: 'modelscope', name: 'ModelScope',    baseUrl: 'https://api-inference.modelscope.cn/v1' },

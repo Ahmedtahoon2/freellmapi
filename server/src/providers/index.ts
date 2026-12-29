@@ -147,9 +147,9 @@ register(new ApinexProvider());
 register(new IteraComputeProvider());
 register(new SerpSearchProvider());
 register(new BraveProvider());
-// LLM Bridge - OpenAI-compatible gateway (llmbridge.org/v1)
-// 100M free tokens on selected models (expires 150h after signup) + 2M daily allowance
-// No credit card required. Bearer auth, supports streaming.
+// LLM Bridge (#2715): official docs and unauthenticated /v1/models (401)
+// checked December 2026. The provider advertises promotional and daily
+// allowances for eligible accounts; authenticated quotas were not verified.
 register(new LLMBridgeProvider());
 
 // Free-plan grants are shared wallets, not free credits per model. Eligibility
