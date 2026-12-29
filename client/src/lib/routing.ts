@@ -522,6 +522,7 @@ export const platformColors: Record<string, string> = {
   orcarouter:  '#f97316',
   unorouter:   '#ec4899',
   xkiro:       '#a855f7',
+  llmbridge:   '#0d9488',
   anyapi:      '#0891b2',
   powertokens: '#7c3aed',
   puter:       '#496bcb',
