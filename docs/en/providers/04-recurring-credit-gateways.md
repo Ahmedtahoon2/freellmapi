@@ -50,13 +50,14 @@ Sources: [ElectronHub credits](https://docs.electronhub.ai/billing/credits),
 Added October 9, 2026. These adapters also receive model rows only through the
 signed catalog; adding a key does not discover or seed the wider paid roster.
 
-| Provider | API base | Read-only key validation | Shared free allowance |
+| Provider | API base | Read-only key validation | Trial or free allowance |
 | --- | --- | --- | --- |
 | `inferbase` | `https://api.inferbase.ai/v1` | `GET https://api.inferbase.ai/api/v1/inference/credits` | 10-day free trial, then HTTP 402 until a minimum $10 credit purchase; hidden from new-user setup (#2614) |
 | `simplellm` | `https://api.simplellm.eu/v1` | `GET /v1/rate-limit` | Free-model hourly/daily requests and tokens, reported by the account API; not a monthly dollar grant |
 
-Import `INFERBASE_API_KEY` or `SIMPLELLM_API_KEY`, or select the corresponding
-provider on the Keys page. A zero purchased balance is valid. Authentication
+Import `INFERBASE_API_KEY` for Inferbase. For SimpleLLM, import
+`SIMPLELLM_API_KEY` or select SimpleLLM on the Keys page. A zero purchased
+balance does not invalidate a key. Authentication
 failures are distinguished from temporary quota/server failures. Exact model
 identity is checked; SimpleLLM's two tested free aliases may report their known
 underlying names. Neither adapter enables billing, purchases credits or falls
@@ -69,8 +70,9 @@ FreeLLMAPI request quota. SimpleLLM normalizes scalar stop strings to arrays.
 Checked December 2026: Inferbase's free monthly allowance was replaced by a
 10-day trial. After the trial ends, managed inference returns HTTP 402 until a
 minimum $10 credit purchase is made (#2614), so the setup checklist and
-new-user pickers no longer suggest Inferbase. Existing keys keep working and
-key validation still reads the credits endpoint.
+new-user pickers no longer suggest Inferbase. Existing keys stay configured
+and continue to validate against the credits endpoint; inference is still
+subject to the provider's trial and billing terms.
 
 ElectronHub embeddings use `/v1/embeddings` with float encoding and share the
 same weekly wallet as chat. Returned model ID, dimensions, finite vector values
