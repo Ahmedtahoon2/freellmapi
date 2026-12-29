@@ -57,6 +57,7 @@
 | `orcarouter` | OrcaRouter | 带密钥 | OpenAI 兼容 | 循环 `$0` 免费别名，限额刻意不予公布（#896）：429 是干净的额度信号，因为免费路由从不回退到付费模型。 |
 | `unorouter` | UnoRouter | 带密钥 | OpenAI 兼容 | 免费模型带 `:free` 后缀；每分钟限流（达上限即 429）。`GET /v1/models` 公开（无密钥也返回 200），但错误密钥会得到 401；默认密钥校验有效。目录行在托管目录中（目前是付费，30 天观察期后转免费）。 |
 | `xkiro` | xKiro | 带密钥 | OpenAI 兼容 | 免费计划：免费模型（Mistral、MiniMax、DeepSeek 系列）每日 500 万词元；付费模型返回 403。`GET /v1/models` 公开（无密钥返回 200），所以 `validateUrl` 指向 `/v1/usage`，缺失或无效密钥时返回 401。接受 Bearer 或 `x-api-key`。目录行在托管目录中（目前是付费，30 天观察期后转免费）。 |
+| `llmbridge` | LLM Bridge | 带密钥 | OpenAI 兼容 | 参见[提供方文档](https://llmbridge.org/en/docs)。开通无需信用卡；符合条件的账户可在指定模型上使用活动赠送额度和每日额度。使用 Bearer 鉴权，支持 SSE 流式响应。通过 `/v1/models` 校验密钥。适配器不预置模型；内置路由取决于签名目录是否发布相应模型（#2715）。 |
 | `modelscope` | ModelScope (Alibaba) | 带密钥 | 原生（`ModelScopeProvider`） | 调用需要绑定完成实名的阿里云中国站账号；`GET /v1/models` 接受任意垃圾令牌，所以校验采用单词元聊天探测；退役模型以 429「余额不足」回应（#581）。 |
 | `modelscopeintl` | ModelScope International (Alibaba) | 带密钥 | 原生（`ModelScopeIntlProvider`） | modelscope.ai 国际站：账号、主机和模型 ID 与 `modelscope` 相互独立。每日免费额度（登录 200 + 绑定阿里云账号 50，每次调用约 0.5 至 2）；阿里云账号必须完成身份认证。仅限非商业用途，不提供 SLA（#2325）。 |
 | `qianfan` | Baidu Qianfan | 带密钥 | OpenAI 兼容 | 付费。百度已不再列出 ERNIE-Speed/Lite/Tiny 的免费优惠（#2617）。需要中国实名认证（#936）。 |

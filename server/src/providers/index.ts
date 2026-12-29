@@ -75,6 +75,7 @@ import { BeatApiProvider } from './beatapi.js';
 import { ApinexProvider } from './apinex.js';
 import { IteraComputeProvider } from './iteracompute.js';
 import { SerpSearchProvider } from './serpsearch.js';
+import { LLMBridgeProvider } from './llmbridge.js';
 import { BraveProvider } from './brave.js';
 
 const providers = new Map<Platform, BaseProvider>();
@@ -146,6 +147,10 @@ register(new ApinexProvider());
 register(new IteraComputeProvider());
 register(new SerpSearchProvider());
 register(new BraveProvider());
+// LLM Bridge (#2715): official docs and unauthenticated /v1/models (401)
+// checked December 2026. The provider advertises promotional and daily
+// allowances for eligible accounts; authenticated quotas were not verified.
+register(new LLMBridgeProvider());
 
 // Free-plan grants are shared wallets, not free credits per model. Eligibility
 // and tested model rows belong in Oracle, never in bundled DB migrations.

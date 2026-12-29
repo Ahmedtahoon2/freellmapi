@@ -283,6 +283,10 @@ export type Platform =
   // /v1/usage, which 401s on a missing/invalid ClientApiKey. Catalog rows live
   // in the hosted catalog (premium now, free after the 30-day model-age gate).
   | 'xkiro'
+  // LLM Bridge (llmbridge.org) — OpenAI-compatible gateway. No card to start;
+  // eligible accounts have promotional and daily allowances on selected models.
+  // Model rows are not bundled; built-in routes depend on the signed catalog.
+  | 'llmbridge'
   // ModelScope (魔搭社区, Alibaba) — OpenAI-compatible inference API
   // (api-inference.modelscope.cn/v1). Free tier moved to magic-grain (魔粒)
   // metering in 2026-08: ~250 魔粒/day account-wide at ~2 魔粒 per request
